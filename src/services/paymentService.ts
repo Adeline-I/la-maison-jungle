@@ -1,5 +1,9 @@
+import type { PaymentData, PaymentResult } from "../types";
+
 export class PaymentService {
-  static async processPayment(paymentData) {
+  static async processPayment(
+    paymentData: PaymentData
+  ): Promise<PaymentResult> {
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Simulation d'un paiement réussi ou refusé
@@ -23,7 +27,9 @@ export class PaymentService {
     }
   }
 
-  static async validatePaymentMethod(paymentMethod) {
+  static async validatePaymentMethod(
+    paymentMethod: PaymentData
+  ): Promise<{ valid: boolean }> {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const isValid =
