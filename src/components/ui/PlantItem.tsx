@@ -1,15 +1,26 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import type { MouseEvent } from 'react'
 import '../../styles/PlantItem.css'
 
-function PlantItem({ cover, name, price, id, onAddToCart }) {
+interface PlantItemProps {
+	id: string
+	cover: string
+	name: string
+	water: number
+	light: number
+	price: number
+	onAddToCart: () => void
+}
+
+function PlantItem({ cover, name, price, id, onAddToCart }: PlantItemProps) {
 	const [showAnimation, setShowAnimation] = useState(false)
 
-	const handleAddToCart = (e) => {
+	const handleAddToCart = (e: MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
 		onAddToCart()
 		setShowAnimation(true)
-		
+
 		setTimeout(() => {
 			setShowAnimation(false)
 		}, 1000)
@@ -25,14 +36,14 @@ function PlantItem({ cover, name, price, id, onAddToCart }) {
 					<h3 className='lmj-plant-item-name'>{name}</h3>
 					<span className='lmj-plant-item-price'>{price}€</span>
 				</div>
-				<button 
+				<button
 					className='lmj-plant-item-add-btn'
 					onClick={handleAddToCart}
 				>
 					Ajouter
 				</button>
 			</div>
-			
+
 			{showAnimation && (
 				<div className='lmj-add-animation'>
 					<svg className='lmj-check-icon' viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
