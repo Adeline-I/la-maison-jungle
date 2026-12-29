@@ -1,8 +1,14 @@
 import Footer from '../components/layout/Footer'
 import ShoppingList from '../components/ShoppingList'
+import type { CartItem } from '../types'
 import '../styles/Layout.css'
 
-function HomePage({ cart, addToCart }) {
+interface HomePageProps {
+	cart: CartItem[]
+	addToCart: (plant: { name: string; price: number }) => void
+}
+
+function HomePage({ cart, addToCart }: HomePageProps) {
 	return (
 		<div>
 			<div className='lmj-layout-inner'>
@@ -13,4 +19,4 @@ function HomePage({ cart, addToCart }) {
 	)
 }
 
-export default HomePage 
+export default HomePage
