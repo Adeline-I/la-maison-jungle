@@ -7,13 +7,13 @@ import PlantDetailPage from '../pages/PlantDetailPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function App() {
-	const { cart, addToCart, removeFromCart, updateQuantity, clearCart, getTotal, getItemCount } = useCart()
+	const { cart, addToCart, updateQuantity, clearCart } = useCart()
 
 	return (
 		<Router>
 			<div>
 				<Banner cart={cart} />
-				
+
 				<Routes>
 					<Route path="/" element={<HomePage cart={cart} addToCart={addToCart} />} />
 					<Route path="/cart" element={<CartPage cart={cart} clearCart={clearCart} updateQuantity={updateQuantity} />} />
