@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PaymentForm from '../components/PaymentForm'
+import type { CartItem, PaymentResult } from '../types'
 import '../styles/CartPage.css'
 
-function CartPage({ cart, clearCart, updateQuantity }) {
+interface CartPageProps {
+	cart: CartItem[]
+	clearCart: () => void
+	updateQuantity: (plantName: string, newAmount: number) => void
+}
+
+function CartPage({ cart, clearCart, updateQuantity }: CartPageProps) {
 	const total = cart.reduce(
 		(acc, plantType) => acc + plantType.amount * plantType.price,
 		0
 	)
 	const [showPaymentForm, setShowPaymentForm] = useState(false)
-	const [paymentResult, setPaymentResult] = useState(null)
-	
+	const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null)
+
 	useEffect(() => {
 		document.title = `LMJ: ${total}€ d'achats`
 	}, [total])
@@ -24,7 +31,7 @@ function CartPage({ cart, clearCart, updateQuantity }) {
 					</Link>
 					<h1>Mon Panier</h1>
 				</div>
-				
+
 				<div className='cart-page-content'>
 					{cart.length > 0 ? (
 						<>
@@ -37,14 +44,14 @@ function CartPage({ cart, clearCart, updateQuantity }) {
 										</div>
 										<div className='cart-item-actions'>
 											<div className='quantity-controls'>
-																							<button 
+																							<button
 												onClick={() => updateQuantity(name, amount - 1)}
 												className='quantity-btn'
 											>
 												-
 											</button>
 											<span className='quantity'>{amount}</span>
-											<button 
+											<button
 												onClick={() => updateQuantity(name, amount + 1)}
 												className='quantity-btn'
 											>
@@ -56,14 +63,14 @@ function CartPage({ cart, clearCart, updateQuantity }) {
 									</div>
 								))}
 							</div>
-							
+
 							<div className='cart-summary'>
 								<div className='cart-total'>
 									<h2>Total: {total}€</h2>
 								</div>
 								<div className='cart-actions'>
-																	<button 
-									onClick={clearCart} 
+																	<button
+									onClick={clearCart}
 									className='clear-cart-btn'
 								>
 									Vider le panier
@@ -89,7 +96,7 @@ function CartPage({ cart, clearCart, updateQuantity }) {
 					)}
 				</div>
 			</div>
-			
+
 			{/* Formulaire de paiement */}
 			{showPaymentForm && (
 				<PaymentForm
@@ -102,7 +109,7 @@ function CartPage({ cart, clearCart, updateQuantity }) {
 					onCancel={() => setShowPaymentForm(false)}
 				/>
 			)}
-			
+
 			{/* Modal de confirmation de paiement */}
 			{paymentResult && (
 				<div className="payment-success-overlay">
@@ -128,4 +135,4 @@ function CartPage({ cart, clearCart, updateQuantity }) {
 	)
 }
 
-export default CartPage 
+export default CartPage
